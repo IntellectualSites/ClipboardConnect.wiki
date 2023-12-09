@@ -1,18 +1,21 @@
-# Clipboard Connect Setup Guide
+# Comprehensive Setup Guide for Clipboard Connect with Redis on Docker
 
 ## Introduction
-This guide will walk you through setting up the Clipboard Connect plugin for Minecraft with Redis using Docker and Docker Compose. This setup is ideal for a stable and efficient environment for clipboard synchronization.
+This guide provides detailed steps for setting up the Clipboard Connect plugin for Minecraft with Redis. You can set up Redis using Docker, Docker Compose (manually or via setup script), or by installing Redis as a system package. Choose the option that best suits your needs.
 
 ## Prerequisites
-- Docker and Docker Compose installed on your server.
+- Docker and Docker Compose installed on your server (for Docker options). [Docker Installation Guide](https://docs.docker.com/get-docker/) | [Docker Compose Installation Guide](https://docs.docker.com/compose/install/)
+- Access to a terminal and appropriate permissions to install system packages (for the system package option).
 - Paper server version 1.20 or higher.
 - WorldEdit plugin installed on your Minecraft server.
 
-## Step 1: Setting Up Redis with Docker
-First, we need to set up a Redis instance using Docker. This instance will be used by Clipboard Connect for clipboard data storage.
+## Redis Setup Options
 
-### 1.1 Creating a Redis Docker Container
-Create a file named `docker-compose.yml` in your preferred directory and add the following content:
+### Option A: Manual Docker Compose Setup
+Manually create and configure a Redis instance using Docker Compose.
+
+#### A.1 Creating a Redis Docker Container
+Create a `docker-compose.yml` file with the following content:
 
 ```yaml
 version: '3'
@@ -29,31 +32,37 @@ volumes:
   redis-data:
 ```
 
-### 1.2 Starting Redis
-Run the following command in the directory where your `docker-compose.yml` file is located:
+#### A.2 Starting Redis
+Run `docker-compose up -d` in the directory with your `docker-compose.yml` file.
+
+### Option B: Automated Docker Compose Setup via Clipboard Connect
+Use the Clipboard Connect setup command to automatically generate the `docker-compose.yml` file and configure Redis.
+
+#### B.1 Running Setup Command
+In-game, use the `/clipboardconnect setup` command and follow the instructions to automatically generate the Docker Compose file and start Redis.
+
+### Option C: Setting Up Redis as a System Package
+Install and configure Redis directly on your system using package management tools.
+
+#### C.1 Installing Redis
+Use your system's package manager to install Redis. For example, on Ubuntu:
 
 ```bash
-docker-compose up -d
+sudo apt-get update
+sudo apt-get install redis-server
 ```
 
-This command will download the Redis image and start a Redis container.
+#### C.2 Configuring Redis
+Configure Redis as needed for your environment, ensuring it is set to start on boot.
 
-## Step 2: Configuring Clipboard Connect
-With Redis running, you can now configure Clipboard Connect to use this Redis instance.
+## Configuring Clipboard Connect
+With Redis running (regardless of the chosen option), configure Clipboard Connect to use this Redis instance. Use the `/clipboardconnect setup` command in-game and set the Redis server details as prompted.
 
-### 2.1 Accessing Clipboard Connect Configuration
-Use the `/clipboardconnect setup` command in-game to start the configuration process.
+## Verifying the Setup
+Test saving and loading clipboards to ensure successful connectivity and functionality with Redis.
 
-### 2.2 Setting Redis Details
-Set the Redis server details as prompted by the setup wizard. Typically, this will include the host (your Docker host IP), port (default is 6379), and any authentication details if you've set them.
-
-## Step 3: Verifying the Setup
-Once configured, test the functionality by saving and loading clipboards. Make sure that the operations are successful and that there are no connectivity issues with Redis.
-
-## Step 4: Maintenance and Monitoring
-Regularly monitor the Docker container and your Minecraft server to ensure everything is running smoothly. Back up your Redis data periodically.
+## Maintenance and Monitoring
+Regularly monitor your Redis instance and Minecraft server. Back up your Redis data periodically for Option C.
 
 ## Conclusion
-You now have Clipboard Connect running with Redis in a Dockerized environment. This setup provides a robust and scalable solution for managing WorldEdit clipboards across multiple Minecraft servers.
-
-Remember to keep your Docker images and Clipboard Connect plugin updated for the best performance and security.
+Your Clipboard Connect is now running with Redis. This setup enhances your Minecraft server's functionality, allowing efficient clipboard synchronization across multiple servers. Keep Docker images, system packages, and the Clipboard Connect plugin updated for optimal performance.
